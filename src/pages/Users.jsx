@@ -59,6 +59,8 @@ function Users() {
 
             <input
               type="search"
+              id="user-search"
+              name="userSearch"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search users..."

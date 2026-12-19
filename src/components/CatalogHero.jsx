@@ -29,6 +29,7 @@ function CatalogHero({ products }) {
           alt="Person in an olive jacket with a backpack in an urban setting"
           width="883"
           height="291"
+          fetchPriority="high"
         />
       </div>
     </section>

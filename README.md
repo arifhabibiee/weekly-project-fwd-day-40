@@ -5,16 +5,18 @@
 
 # Nexxa — Product Catalog
 
-**Website:** [https://nexxa-fwd13.netlify.app](https://nexxa-fwd13.netlify.app)
+**Weekly Project Day 40 — Web Performance in Front End**
 
-Website di-deploy melalui Netlify dan dapat diakses secara publik. Untuk mencoba fitur autentikasi dan pengelolaan produk, gunakan akun pada bagian [Akun Demo](#akun-demo).
+[Laporan audit performa](PERFORMANCE.md) · [Cara menjalankan](#cara-menjalankan-project) · [Akun demo](#akun-demo)
 
 ## Tentang Project
 
-Nexxa adalah aplikasi frontend katalog produk berbasis React yang dikembangkan untuk Mini Project Full Stack Web Development Bootcamp Batch 13 (Day 30) di Dibimbing dan dilanjutkan pada Weekly Project Day 35 melalui deployment frontend ke Netlify. Project ini mengintegrasikan Fake Store API dengan antarmuka bertema Olive Street.
+Nexxa adalah aplikasi frontend katalog produk berbasis React yang mengintegrasikan Fake Store API dengan antarmuka bertema Olive Street. Pengguna dapat menjelajahi katalog, mencari produk, melihat detail, serta mencoba simulasi autentikasi dan pengelolaan produk sesuai hak akses.
 
-- Repository: [weekly-project-fwd-day-35](https://github.com/arifhabibiee/weekly-project-fwd-day-35)
-- Project sebelumnya: [mini-project-fwd-day-30](https://github.com/arifhabibiee/mini-project-fwd-day-30)
+Aplikasi ini dikembangkan secara bertahap dalam Full Stack Web Development Bootcamp Batch 13 di Dibimbing, mulai dari Mini Project Day 30, deployment pada Weekly Project Day 35, hingga audit dan optimasi performa pada Weekly Project Day 40. Fokus pengembangan Day 40 adalah meningkatkan efisiensi pemuatan halaman katalog tanpa mengubah fitur utama aplikasi.
+
+- Baseline: [Weekly Project Day 35](https://github.com/arifhabibiee/weekly-project-fwd-day-35/commit/911cecafab48953a733b159bb85429ce5244fcef)
+- Project awal: [Mini Project Day 30](https://github.com/arifhabibiee/mini-project-fwd-day-30)
 
 ## Fitur
 
@@ -37,6 +39,32 @@ Nexxa adalah aplikasi frontend katalog produk berbasis React yang dikembangkan u
 - Manage Products: tambah, edit, hapus, thumbnail, preview gambar, dan urutan produk baru di bagian atas daftar.
 - User Directory dan detail user, termasuk pencarian berdasarkan nama, username, email, atau kota.
 - Hamburger menu pada layar kecil, footer navigation, serta Error Boundary untuk kesalahan rendering React.
+
+## Optimasi Web Performance
+
+Audit Day 40 dilakukan pada halaman katalog utama menggunakan Chrome DevTools Lighthouse dalam lingkungan production preview lokal. Baseline telah memiliki skor Performance yang tinggi, sehingga optimasi difokuskan pada efisiensi pemuatan aset dan perbaikan konfigurasi SEO.
+
+- **LCP image discovery:** preload gambar utama khusus pada route katalog dan penambahan `fetchPriority="high"` agar browser dapat menemukan dan memprioritaskan gambar lebih awal.
+- **Route-based code splitting:** halaman selain Home dimuat menggunakan `React.lazy()` dan `Suspense` untuk mengurangi ukuran JavaScript awal.
+- **SEO:** penambahan `robots.txt` yang valid dengan aturan crawler untuk halaman pengelolaan produk dan pengguna.
+- **Perbaikan formulir:** penambahan atribut `id` dan `name` pada input pencarian pengguna.
+
+### Ringkasan hasil audit
+
+| Kategori       | Mobile before | Mobile after | Desktop before | Desktop after |
+| -------------- | ------------: | -----------: | -------------: | ------------: |
+| Performance    |            99 |           99 |            100 |           100 |
+| Accessibility  |           100 |          100 |            100 |           100 |
+| Best Practices |           100 |          100 |            100 |           100 |
+| SEO            |            92 |          100 |             92 |           100 |
+
+Setiap nilai merupakan median dari tiga pengukuran pada masing-masing kondisi dan profil. Pada Mobile, median LCP turun dari 2.198,57 ms menjadi 2.126,30 ms (3,29%), sedangkan median TBT turun dari 52 ms menjadi 22 ms (57,69%). Ukuran bundle JavaScript awal berkurang dari 316,41 kB menjadi 294,83 kB (6,82%).
+
+Skor gabungan Performance tetap tinggi, dengan penurunan waktu pemuatan yang terlihat pada metrik individual. Pemeriksaan pencarian produk, detail produk, dan indikator fokus keyboard juga menunjukkan bahwa alur yang diuji tetap berfungsi. Hasil audit terbatas pada lingkungan pengujian lokal; pengukuran Desktop memiliki perbedaan viewport sehingga digunakan sebagai hasil tambahan.
+
+- [Laporan lengkap: PERFORMANCE.md](PERFORMANCE.md)
+- [Lighthouse Mobile — after](docs/lighthouse/mobile/after-1.webp)
+- [Lighthouse Desktop — after](docs/lighthouse/desktop/desktop-after-1.webp)
 
 ## Teknologi dan Library
 
@@ -62,8 +90,8 @@ Project menggunakan JavaScript (JSX), HTML, CSS, Fetch API, React Context, custo
 ### Instalasi dan development
 
 ```powershell
-git clone https://github.com/arifhabibiee/weekly-project-fwd-day-35.git
-cd weekly-project-fwd-day-35
+git clone https://github.com/arifhabibiee/weekly-project-fwd-day-40.git
+cd weekly-project-fwd-day-40
 npm.cmd ci
 npm.cmd run dev
 ```
@@ -81,6 +109,8 @@ Hasil build tersimpan dalam folder `dist/`. Preview biasanya berjalan pada `http
 
 ## Deployment
 
+Konfigurasi target deployment:
+
 | Konfigurasi           | Nilai                                       |
 | --------------------- | ------------------------------------------- |
 | Hosting               | Netlify                                     |
@@ -91,7 +121,7 @@ Hasil build tersimpan dalam folder `dist/`. Preview biasanya berjalan pada `http
 | API base URL          | `https://fakestoreapi.com`                  |
 | Environment variables | Tidak diperlukan untuk konfigurasi saat ini |
 
-Repository GitHub terhubung dengan Netlify untuk continuous deployment. Setiap push ke branch `main` memicu proses build dan deployment otomatis.
+Konfigurasi di atas digunakan untuk deployment React dan Vite ke Netlify. URL publik Day 40 akan tersedia setelah deployment repository ini berhasil diverifikasi.
 
 ### SPA Routing
 
@@ -184,6 +214,7 @@ Ketika search atau sorting aktif, aplikasi menggunakan dataset lengkap untuk kat
 ```text
 public/
   _redirects
+  robots.txt
   images/
     icons/
     social/
@@ -202,26 +233,36 @@ src/
   App.jsx
   index.css
   main.jsx
+docs/
+  lighthouse/
+    mobile/
+    desktop/
+  testing/
 index.html
 package.json
 package-lock.json
 vite.config.js
 README.md
+PERFORMANCE.md
 ```
 
-| Folder / File       | Fungsi                                   |
-| ------------------- | ---------------------------------------- |
-| `public/_redirects` | Konfigurasi SPA routing pada Netlify     |
-| `public/images/`    | Aset logo, hero, ikon, dan placeholder   |
-| `src/components/`   | Komponen UI yang dapat digunakan kembali |
-| `src/context/`      | Pengelolaan session autentikasi          |
-| `src/hooks/`        | Custom hook pengambilan data             |
-| `src/pages/`        | Halaman aplikasi                         |
-| `src/services/`     | Request API dan validasi respons         |
-| `src/utils/`        | Fungsi bantuan autentikasi dan user      |
-| `src/App.jsx`       | Struktur aplikasi dan routing            |
-| `src/main.jsx`      | Entry point React dan Error Boundary     |
-| `src/index.css`     | Tailwind theme dan styling global        |
+| Folder / File       | Fungsi                                            |
+| ------------------- | ------------------------------------------------- |
+| `public/_redirects` | Konfigurasi SPA routing pada Netlify              |
+| `public/robots.txt` | Aturan crawler untuk route aplikasi               |
+| `public/images/`    | Aset logo, hero, ikon, dan placeholder            |
+| `src/components/`   | Komponen UI yang dapat digunakan kembali          |
+| `src/context/`      | Pengelolaan session autentikasi                   |
+| `src/hooks/`        | Custom hook pengambilan data                      |
+| `src/pages/`        | Halaman aplikasi                                  |
+| `src/services/`     | Request API dan validasi respons                  |
+| `src/utils/`        | Fungsi bantuan autentikasi dan user               |
+| `src/App.jsx`       | Struktur aplikasi dan routing                     |
+| `src/main.jsx`      | Entry point React dan Error Boundary              |
+| `src/index.css`     | Tailwind theme dan styling global                 |
+| `docs/lighthouse/`  | Laporan dan screenshot pengukuran Lighthouse      |
+| `docs/testing/`     | Bukti pemeriksaan fungsi dan aksesibilitas        |
+| `PERFORMANCE.md`    | Metodologi, hasil, dan analisis optimasi performa |
 
 ## Panduan Pengujian Manual
 
@@ -231,12 +272,12 @@ README.md
 - Sebagai guest atau buyer, coba akses route khusus seller untuk memastikan pembatasan akses tampil.
 - Uji registrasi dengan data fiktif yang valid dan tidak valid. Periksa respons ketika registrasi berhasil atau ditolak.
 - Periksa tampilan pada desktop dan mobile, termasuk menu hamburger, footer, gambar, dan navigasi keyboard.
+- Jalankan audit Lighthouse melalui production preview dengan pengaturan yang dijelaskan pada [laporan performa](PERFORMANCE.md).
 
 ## Pengembang dan Repository
 
 - GitHub: [arifhabibiee](https://github.com/arifhabibiee)
-- Repository: [weekly-project-fwd-day-35](https://github.com/arifhabibiee/weekly-project-fwd-day-35)
-- Live website: [nexxa-fwd13.netlify.app](https://nexxa-fwd13.netlify.app)
+- Repository: [weekly-project-fwd-day-40](https://github.com/arifhabibiee/weekly-project-fwd-day-40)
 
 ## Referensi
 

@@ -14,6 +14,17 @@
 
     <link rel="icon" type="image/svg+xml" href="/images/nexxa-favicon.svg" />
 
+    <script>
+      if (window.location.pathname === "/") {
+        const heroPreload = document.createElement("link");
+        heroPreload.rel = "preload";
+        heroPreload.as = "image";
+        heroPreload.href = "/images/nexxa-hero.webp";
+        heroPreload.fetchPriority = "high";
+        document.head.appendChild(heroPreload);
+      }
+    </script>
+
     <title>Nexxa | Product Catalog</title>
   </head>
 
