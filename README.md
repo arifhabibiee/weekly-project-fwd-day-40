@@ -7,7 +7,7 @@
 
 **Weekly Project Day 40 — Web Performance in Front End**
 
-[Laporan audit performa](PERFORMANCE.md) · [Cara menjalankan](#cara-menjalankan-project) · [Akun demo](#akun-demo)
+[Live Demo](https://nexxa-fwd13-day40.netlify.app/) · [Laporan audit performa](PERFORMANCE.md) · [Cara menjalankan](#cara-menjalankan-project) · [Akun demo](#akun-demo)
 
 ## Tentang Project
 
@@ -109,7 +109,9 @@ Hasil build tersimpan dalam folder `dist/`. Preview biasanya berjalan pada `http
 
 ## Deployment
 
-Konfigurasi target deployment:
+Live demo: [nexxa-fwd13-day40.netlify.app](https://nexxa-fwd13-day40.netlify.app/)
+
+Konfigurasi deployment:
 
 | Konfigurasi           | Nilai                                       |
 | --------------------- | ------------------------------------------- |
@@ -121,7 +123,7 @@ Konfigurasi target deployment:
 | API base URL          | `https://fakestoreapi.com`                  |
 | Environment variables | Tidak diperlukan untuk konfigurasi saat ini |
 
-Konfigurasi di atas digunakan untuk deployment React dan Vite ke Netlify. URL publik Day 40 akan tersedia setelah deployment repository ini berhasil diverifikasi.
+Aplikasi Day 40 telah dipublikasikan melalui Netlify. Ketersediaan data katalog dan fitur yang menggunakan API bergantung pada Fake Store API. Hasil pengukuran PageSpeed Insights terakhir pada URL publik menunjukkan skor Performance 100 pada Mobile dan 83 pada Desktop. Keterbatasan pemuatan data dan stabilitas layout, beserta metrik dan bukti pengujian, dijelaskan pada [laporan performa](PERFORMANCE.md#61-pagespeed-insights).
 
 ### SPA Routing
 
@@ -238,6 +240,7 @@ docs/
     mobile/
     desktop/
   testing/
+  pagespeed/
 index.html
 package.json
 package-lock.json
@@ -262,6 +265,7 @@ PERFORMANCE.md
 | `src/index.css`     | Tailwind theme dan styling global                 |
 | `docs/lighthouse/`  | Laporan dan screenshot pengukuran Lighthouse      |
 | `docs/testing/`     | Bukti pemeriksaan fungsi dan aksesibilitas        |
+| `docs/pagespeed/`   | Screenshot pengukuran PageSpeed Insights          |
 | `PERFORMANCE.md`    | Metodologi, hasil, dan analisis optimasi performa |
 
 ## Panduan Pengujian Manual
